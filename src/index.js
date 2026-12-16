@@ -26,16 +26,15 @@ run();
 
 async function run(poNum = null) {
   // Determines whether we run the entire program or just a single order based on presence of poNum argument
-  const brand = process.argv[2].toLowerCase();
+  // const brand = process.argv[2].toLowerCase();
+  const brand = process.argv[2] ? process.argv[2].toUpperCase() : null;
 
-  // await executeWorkflow(config);
-  await executeWorkflow(brand.toUpperCase());
+  await executeWorkflow(brand);
 }
 
-async function executeWorkflow(brand) {
+async function executeWorkflow(flag) {
   console.log("Starting workflow execution...");
-  console.log(brand);
-  const CODE = process.env[`${brand}_CODE`];
+  const CODE = process.env[`${flag}_CODE`];
 
   try {
     // Step 0) Connect to DB
