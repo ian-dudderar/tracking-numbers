@@ -15,6 +15,8 @@ async function fetchSalesDocuments(lastPollDate) {
   AND Sales_Doc_Type = 'ORDER'
   AND (
         Warehouse_Code = 'BARRETT'
+        OR
+        Warehouse_Code = 'BARRETT TX'
         OR (
             Warehouse_Code = 'CASTLEGATE'
             AND Customer_Num NOT IN ('0003500', '0003501')
