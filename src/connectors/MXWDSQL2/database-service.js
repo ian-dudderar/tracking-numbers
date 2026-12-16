@@ -1,8 +1,8 @@
 const db = require("./db");
 
-async function fetchSalesDocuments(lastPollDate) {
+async function fetchSalesDocuments(customerNumber, lastPollDate) {
   console.log("Fetching sales documents updated since:", lastPollDate);
-  const query = `
+  let query = `
   SELECT Sales_Doc_Num,
   Sales_Doc_ID,
   DEX_ROW_TS,
@@ -13,18 +13,20 @@ async function fetchSalesDocuments(lastPollDate) {
   WHERE DEX_ROW_TS >= @lastPollDate
   AND Status LIKE '%TRK%'
   AND Sales_Doc_Type = 'ORDER'
-  AND (
-        Warehouse_Code = 'BARRETT'
-        OR
-        Warehouse_Code = 'BARRETT TX'
-        OR (
-            Warehouse_Code = 'CASTLEGATE'
-            AND Customer_Num NOT IN ('0003500', '0003501')
-        )
-      )
   `;
 
-  const result = await db.query(query, { lastPollDate: lastPollDate });
+  if (customerNumber) {
+    query = query + `AND Customer_Num = @customerNumber`
+  } else {
+    query = query + `AND Warehouse_Code = 'BARRETT TX'`
+  }
+
+  //AND Customer_Num = @customerNumber
+
+  const result = await db.query(query, {
+    lastPollDate: lastPollDate,
+    customerNumber,
+  });
 
   return result;
 }
